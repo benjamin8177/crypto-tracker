@@ -1,0 +1,81 @@
+:root {
+    --bg: #0b0f19;
+    --card-bg: #111827;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --up: #10b981;
+    --down: #ef4444;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center; margin-bottom: 3rem;
+}
+header h1 { font-size: 3rem; font-weight: 700; }
+header h1 span { color: var(--accent); }
+header p { color: var(--text-muted); margin-top: 0.5rem; }
+
+.filters {
+    display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;
+}
+
+#search-input {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: var(--card-bg);
+    color: white; outline: none; width: 250px;
+}
+#search-input:focus { border-color: var(--accent); }
+
+.filter-btn {
+    background: var(--card-bg); color: var(--text-muted);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 20px; border-radius: 20px; cursor: pointer; transition: 0.3s;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+.crypto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.coin-card {
+    background: var(--card-bg);
+    border-radius: 15px; padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.3s;
+    display: flex; flex-direction: column; gap: 10px;
+}
+.coin-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-5px); }
+
+.coin-header { display: flex; justify-content: space-between; align-items: center; }
+.coin-info { display: flex; align-items: center; gap: 10px; }
+.coin-icon { font-size: 2rem; }
+.coin-name { font-weight: 600; font-size: 1.2rem; }
+.coin-symbol { color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; }
+
+.coin-price { font-size: 1.8rem; font-weight: 700; margin-top: 10px; }
+.coin-change { display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 1rem; }
+.change-up { color: var(--up); }
+.change-down { color: var(--down); }
+.arrow-up::before { content: "▲ "; font-size: 0.8rem; }
+.arrow-down::before { content: "▼ "; font-size: 0.8rem; }
